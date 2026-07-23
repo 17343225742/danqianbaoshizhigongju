@@ -1,0 +1,30 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.success {
+  background: var(--accent-buy-bg);
+  color: var(--accent-buy);
+}
+
+.danger {
+  background: var(--accent-sell-bg);
+  color: var(--accent-sell);
+}
+
+.warning {
+  background: rgba(234, 179, 8, 0.12);
+  color: #eab308;
+}
+
+.neutral {
+  background: rgba(156, 163, 175, 0.12);
+  color: var(--text);
+}

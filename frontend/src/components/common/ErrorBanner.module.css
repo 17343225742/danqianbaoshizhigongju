@@ -1,0 +1,26 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--accent-sell-bg);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--accent-sell);
+  font-size: 14px;
+}
+
+.retryButton {
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: transparent;
+  color: var(--accent-sell);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.retryButton:hover {
+  background: rgba(239, 68, 68, 0.15);
+}

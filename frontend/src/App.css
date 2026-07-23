@@ -1,0 +1,89 @@
+/* 单页Dashboard的顶层布局节奏。各业务组件内部样式在各自的 .module.css 里,
+   这里只管"页面骨架"这一层:sticky header + 居中主内容区 + 卡片行网格。 */
+
+.app-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 32px;
+  background: rgba(11, 11, 18, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+/* 一行并排展示两个板块,窄屏自动堆叠成单列。align-items用默认的stretch(不再
+   显式设成start)——两侧内容量差异大时(比如授权面板空状态 vs 参数表单)也能
+   保持外框等高对齐,不至于一高一矮参差不齐。 */
+.dashboard-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* 钱包状态信息量小,给窄一点的固定列宽,让统计面板拿到更多空间展示卡片网格 */
+.dashboard-row--walletStats {
+  grid-template-columns: 320px 1fr;
+}
+
+/* 参数表单字段远比授权管理多,3:2 而不是死板的1:1,缓解两侧内容量差异带来的
+   视觉失衡(即便等高,内容少的一侧留白也不会占到一半宽度那么突兀)。 */
+.dashboard-row--configAuth {
+  grid-template-columns: 3fr 2fr;
+}
+
+@media (max-width: 900px) {
+  .app-header {
+    padding: 12px 16px;
+  }
+
+  .app-main {
+    padding: 16px 16px 48px;
+    gap: 16px;
+  }
+
+  .dashboard-row,
+  .dashboard-row--walletStats,
+  .dashboard-row--configAuth {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 16px;
+  }
+
+  .app-header__subtitle {
+    display: none;
+  }
+}

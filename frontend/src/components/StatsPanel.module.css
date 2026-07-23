@@ -1,0 +1,180 @@
+.headerMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lastExecTime {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* 固定列数而不是auto-fill——8项能被4/2整除,任何断点下都不会出现"最后一行
+   凑不满"的参差不齐。 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: var(--bg-card-hover);
+  border-radius: 12px;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.value {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.buy {
+  color: var(--accent-buy);
+}
+
+.sell {
+  color: var(--accent-sell);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .lastExecTime {
+    display: none;
+  }
+}
+
+/* ── 今日基准锚点信息带 ── */
+.baselineBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--bg-card-hover);
+  border-radius: 10px;
+  border-left: 3px solid var(--accent);
+  font-size: 13px;
+}
+
+.baselineTitle {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.baselinePending {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.baselinePrice {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.baselinePriceLabel {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.baselinePriceValue {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.baselineBand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bandUp {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-buy);
+}
+
+.bandSep {
+  color: var(--text-dim);
+}
+
+.bandDown {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-sell);
+}
+
+.bandNote {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+
+.baselineMode {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* ② 当前价格偏离锚点 */
+.deviationIn {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-buy);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.deviationOut {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-sell);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* ① 距上次执行经过时间 */
+.elapsed {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+

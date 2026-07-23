@@ -1,0 +1,6 @@
+.env
+/data/
+*.db
+*.log
+dts-atm-keeper
+dts-atm-keeper.exe

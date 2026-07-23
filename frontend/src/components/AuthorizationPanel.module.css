@@ -1,0 +1,82 @@
+.hint {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tokenRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-card-hover);
+  border-radius: 12px;
+}
+
+.tokenInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tokenLabel {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.authorized {
+  font-size: 12px;
+  color: var(--accent-buy);
+}
+
+.unauthorized {
+  font-size: 12px;
+  color: var(--accent-sell);
+}
+
+.tokenActions {
+  display: flex;
+  gap: 8px;
+}
+
+.approveButton {
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.revokeButton {
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: var(--accent-sell-bg);
+  color: var(--accent-sell);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.approveButton:disabled,
+.revokeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rowError {
+  width: 100%;
+  margin: 0;
+  font-size: 12px;
+  color: var(--accent-sell);
+}

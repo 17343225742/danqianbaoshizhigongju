@@ -1,0 +1,49 @@
+.periodTabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-card-hover);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.periodButton {
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.periodButton:hover {
+  color: var(--text-h);
+}
+
+.periodButton.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.chartWrapper {
+  position: relative;
+}
+
+.chartContainer {
+  width: 100%;
+  height: 360px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-size: 14px;
+  background: var(--bg-card);
+  z-index: 1;
+}

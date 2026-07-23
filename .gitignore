@@ -1,0 +1,26 @@
+# 私钥/密钥/API Key——绝不提交
+**/.env
+**/.env.local
+**/.env.*.local
+
+# 依赖
+**/node_modules/
+
+# 构建产物
+**/dist/
+**/dist-ssr/
+
+# 合约构建缓存（artifacts 可提交供参考，cache 不需要）
+contracts/cache/
+contracts/coverage/
+contracts/coverage.json
+
+# Keeper 数据库 & 二进制
+keeper-bot/data/
+keeper-bot/*.db
+keeper-bot/*.exe
+keeper-bot/dts-atm-keeper
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,93 @@
+/* 全局主题变量。已与老大确认走"现代Web3暗色仪表盘"风格,不做亮色/暗色双模式
+   切换(YAGNI)——:root 直接是暗色配色,不再监听 prefers-color-scheme。 */
+:root {
+  /* 背景层次:页面底色 < 卡片 < 卡片悬浮,层层提亮营造深度感 */
+  --bg-page: #0b0b12;
+  --bg-card: #15151f;
+  --bg-card-hover: #1b1b28;
+  --border: #262633;
+
+  /* 文本 */
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --text-dim: #6b7280;
+
+  /* 品牌强调色(紫,CTA/高亮用),延续脚手架阶段已定的 #aa3bff 色系 */
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.12);
+  --accent-border: rgba(170, 59, 255, 0.4);
+
+  /* 涨跌语义色:买入/上涨用绿,卖出/下跌用红,统计面板与K线通用 */
+  --accent-buy: #22c55e;
+  --accent-buy-bg: rgba(34, 197, 94, 0.12);
+  --accent-sell: #ef4444;
+  --accent-sell-bg: rgba(239, 68, 68, 0.12);
+
+  --code-bg: #1f2028;
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg-page);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+code,
+.mono {
+  font-family: var(--mono);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+
+a {
+  color: var(--accent);
+}
